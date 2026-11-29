@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise 💖</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>💖 A Special Surprise 💖</h1>
+    <p>Made with love, just for you!</p>
+</header>
+
+<main>
+
+<!-- STEP 1: NAMES -->
+<section id="step1" class="screen">
+    <div class="gift">🎁</div>
+    <div class="floating">🎈 💗 🎈 💕 🎈</div>
+
+    <h2>Someone Special Deserves a Surprise!</h2>
+
+    <input id="sender" placeholder="Your Name">
+    <input id="receiver" placeholder="Receiver's Name">
+
+    <button onclick="continueNames()">Open Your Surprise 💝</button>
+</section>
+
+<!-- STEP 2: CATEGORY -->
+<section id="step2" class="screen hidden">
+    <h2>Choose Your Special Occasion 💌</h2>
+
+    <div class="categories">
+        <button onclick="selectOccasion('Love')">❤️ Love</button>
+        <button onclick="selectOccasion('Birthday')">🎂 Birthday</button>
+        <button onclick="selectOccasion('Sorry')">🥺 Sorry</button>
+        <button onclick="selectOccasion('Thank You')">💐 Thank You</button>
+        <button onclick="selectOccasion('Friendship')">🫂 Friendship</button>
+        <button onclick="selectOccasion('Congratulations')">🎉 Congratulations</button>
+    </div>
+
+    <button class="back" onclick="showStep(1)">Back</button>
+</section>
+
+<!-- STEP 3: OCCASION GREETING -->
+<section id="step3" class="screen hidden">
+    <div class="floating">🎈 🎈 💖 🎈 🎈</div>
+    <div class="gift">🎁</div>
+    <h1 id="occasionHeading"></h1>
+    <h2 id="occasionReceiver"></h2>
+    <p id="occasionIntro"></p>
+
+    <button onclick="showStep(4)">Open My Surprise ❤️</button>
+    <button class="back" onclick="showStep(2)">Back</button>
+</section>
+
+<!-- STEP 4: FIRST WISH AND PHOTO -->
+<section id="step4" class="screen hidden">
+    <h2>💌 Your First Special Wish</h2>
+
+    <label>Upload First Picture 📸</label>
+    <input type="file" id="photo1" accept="image/*">
+
+    <img id="preview1" class="uploaded-photo hidden" alt="First memory">
+
+    <p id="wish1" class="wish-text"></p>
+
+    <button onclick="showStep(5)">Next Surprise 💖</button>
+    <button class="back" onclick="showStep(3)">Back</button>
+</section>
+
+<!-- STEP 5: TEDDY -->
+<section id="step5" class="screen hidden">
+    <div class="teddy">🧸</div>
+    <h1>A Little Teddy For You!</h1>
+    <p>Sending you a big hug and lots of love! 🤗💕</p>
+    <div class="floating">💗 🎈 💕 🎈 💗</div>
+
+    <button onclick="showStep(6)">Next ❤️</button>
+    <button class="back" onclick="showStep(4)">Back</button>
+</section>
+
+<!-- STEP 6: SECOND WISH AND PHOTO -->
+<section id="step6" class="screen hidden">
+    <h2>💝 Another Special Wish</h2>
+
+    <label>Upload Second Picture 📸</label>
+    <input type="file" id="photo2" accept="image/*">
+
+    <img id="preview2" class="uploaded-photo hidden" alt="Second memory">
+
+    <p id="wish2" class="wish-text"></p>
+
+    <button onclick="showStep(7)">Next Surprise 🍫</button>
+    <button class="back" onclick="showStep(5)">Back</button>
+</section>
+
+<!-- STEP 7: CHOCOLATES -->
+<section id="step7" class="screen hidden">
+    <div class="chocolate-border">
+        🎈 🍫 🎈 🍬 🎈 🍫 🎈
+    </div>
+
+    <div class="chocolate">🍫</div>
+    <h1>Sweet Chocolates For You!</h1>
+    <p>Life is sweeter because you are in it! 🍬❤️</p>
+
+    <div class="chocolate-border">
+        🎈 🍬 🎈 🍫 🎈 🍬 🎈
+    </div>
+
+    <button onclick="showStep(8)">One Last Surprise 💖</button>
+    <button class="back" onclick="showStep(6)">Back</button>
+</section>
+
+<!-- STEP 8: THANK YOU -->
+<section id="step8" class="screen hidden">
+    <div class="big-heart">💖🌸💖</div>
+    <h1>Thank You!</h1>
+    <h2 id="finalReceiver"></h2>
+    <p>May your life always be filled with happiness, love and beautiful memories! 💕</p>
+
+    <button onclick="prepareFinalCard()">Create Complete Surprise Card 💌</button>
+    <button class="back" onclick="showStep(7)">Back</button>
+</section>
+
+<!-- STEP 9: FINAL CARD -->
+<section id="step9" class="screen hidden">
+    <h2>Your Complete Surprise Card 💖</h2>
+
+    <div id="finalCard">
+        <div class="final-top">🎈 💗 A SPECIAL SURPRISE 💗 🎈</div>
+
+        <h1 id="finalTitle"></h1>
+        <h2 id="finalName"></h2>
+
+        <h3>💌 First Special Wish</h3>
+        <img id="finalPhoto1" class="final-photo hidden" alt="First memory">
+        <p id="finalWish1"></p>
+
+        <div class="final-teddy">🧸</div>
+        <h2>A Big Hug For You! 🤗</h2>
+
+        <h3>💝 Second Special Wish</h3>
+        <img id="finalPhoto2" class="final-photo hidden" alt="Second memory">
+        <p id="finalWish2"></p>
+
+        <div class="final-chocolate">🍫 🍬 🍫</div>
+        <h2>Sweet Wishes For You!</h2>
+
+        <div class="final-bottom">
+            🎈 💗 THANK YOU 💗 🎈
+            <h2>With Love,</h2>
+            <h2 id="finalSender"></h2>
+        </div>
+    </div>
+
+    <button onclick="downloadCard()">Download Complete Card ⬇️</button>
+    <button onclick="shareCard()">Send on WhatsApp 📲</button>
+    <button class="back" onclick="showStep(8)">Back</button>
+</section>
+
+</main>
+
+<footer>Made with ❤️ to spread happiness</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
